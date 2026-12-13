@@ -17,7 +17,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r services/catalog/requirements.txt
           pip install -r services/orders/requirements.txt
-          pip install pytest
+          pip install pytest httpx
       - name: Compile Python
         run: python -m compileall -q services tests
       - name: Run API tests
