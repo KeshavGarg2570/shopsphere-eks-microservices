@@ -12,13 +12,21 @@ An educational e-commerce demonstrator showing how independently deployable micr
 - **HPA** — scales each microservice independently based on CPU utilization (requires metrics-server and sufficient node capacity).
 - **CloudWatch Container Insights** — optional monitoring/logging integration.
 
-## Run locally
+## Run locally (Windows)
 
-Requirements: Docker Desktop with Docker Compose.
+Requirements: Docker Desktop installed and running, with Docker Compose available. Open PowerShell in the repository folder and run:
 
-```bash
-docker compose up --build
+```powershell
+.\\scripts\\run-local.ps1
 ```
+
+The script builds and starts both APIs, checks health endpoints, lists products and creates a demo order. Stop the containers with:
+
+```powershell
+.\\scripts\\stop-local.ps1
+```
+
+The equivalent manual command is `docker compose up --build`.
 
 - Catalog health: `http://localhost:8001/health`
 - Catalog products: `http://localhost:8001/products`
@@ -40,8 +48,9 @@ Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The deployment commands are exp
 
 - `services/` — FastAPI microservices and Dockerfiles
 - `k8s/` — Namespace, Deployments, Services, HPA and Ingress manifests
-- `scripts/` — ECR build/push and EKS deploy helpers
+- `scripts/` — ECR build/push, EKS deploy and Windows local run helpers
 - `docs/` — Architecture, AWS runbook and presentation speaker notes
+- `tests/` — API tests run in GitHub Actions
 - `.github/` — Basic Python CI validation
 
 ## Limitations
