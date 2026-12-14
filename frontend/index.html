@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="ShopSphere — a modern storefront powered by AWS microservices on Amazon EKS.">
+  <title>ShopSphere — Thoughtful tech, everyday essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse-dot"></span> THE EVERYDAY TECH EDIT <span class="announcement-divider">/</span> Thoughtful picks. Better everyday.</div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="ShopSphere home"><span class="brand-mark">S</span><span>shop<span class="brand-light">sphere</span><small>THE EVERYDAY STORE</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#collection" class="nav-link active">Shop</a>
+      <a href="#why-shopsphere" class="nav-link">Our approach</a>
+      <a href="#order-lookup" class="nav-link">Track order</a>
+    </nav>
+    <div class="header-actions">
+      <span class="api-status" id="api-status"><i></i> Connecting</span>
+      <button class="cart-trigger" id="open-cart" aria-label="Open shopping bag">Bag <span id="cart-count">0</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CURATED FOR THE WAY YOU LIVE</div>
+        <h1>Good tech.<br><em>Better days.</em></h1>
+        <p>Useful things, thoughtfully picked. Discover everyday essentials that make work, play and everything in between feel a little better.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#collection">Explore the edit <span>↗</span></a>
+          <span class="hero-note">A little smarter, every day.</span>
+        </div>
+        <div class="hero-proof"><div class="proof-avatars"><b>K</b><b>S</b><b>✦</b></div><span>Small details. <strong>Big difference.</strong></span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-sun"></div>
+        <div class="hero-product product-headphones"><span>◖</span><i>◗</i><b></b></div>
+        <div class="hero-product product-phone"><span></span><i></i></div>
+        <div class="hero-product product-hub"><span></span><i></i><b></b></div>
+        <div class="floating-label label-top"><small>THE DAILY UPGRADE</small><strong>Made to fit your flow.</strong></div>
+        <div class="floating-label label-bottom"><span>01 / 03</span><strong>Everyday essentials</strong></div>
+        <div class="hero-stamp">THE<br>GOOD<br>STUFF <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="service-strip" id="why-shopsphere">
+      <div><span class="service-icon">✳</span><span><strong>Thoughtful selection</strong><small>Only the everyday favourites</small></span></div>
+      <div><span class="service-icon">↗</span><span><strong>Simple shopping</strong><small>A clean, easy experience</small></span></div>
+      <div><span class="service-icon">♡</span><span><strong>Made for real life</strong><small>Useful by design</small></span></div>
+    </section>
+
+    <section class="collection section-wrap" id="collection">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE SHOPSPHERE EDIT</div><h2>Find your <em>everyday.</em></h2><p>Three useful picks to get you going.</p></div>
+        <div class="collection-meta"><span id="product-count">Loading collection…</span><span class="meta-line"></span><span>01 — 03</span></div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-list" role="group" aria-label="Filter products">
+          <button class="filter-chip selected" data-filter="all">All items <span id="all-count">03</span></button>
+          <button class="filter-chip" data-filter="audio">Audio</button>
+          <button class="filter-chip" data-filter="workspace">Workspace</button>
+          <button class="filter-chip" data-filter="accessories">Accessories</button>
+        </div>
+        <label class="sort-control">SORT BY <select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select></label>
+      </div>
+      <div class="product-grid" id="product-grid">
+        <div class="loading-card"><span class="loader"></span><p>Finding the good stuff…</p></div>
+        <div class="loading-card"><span class="loader"></span><p>Finding the good stuff…</p></div>
+        <div class="loading-card"><span class="loader"></span><p>Finding the good stuff…</p></div>
+      </div>
+      <div class="catalog-foot"><span>SHOWING LIVE CATALOG DATA</span><span>POWERED BY SHOPSPHERE CATALOG SERVICE <i></i></span></div>
+    </section>
+
+    <section class="order-lookup section-wrap" id="order-lookup">
+      <div class="lookup-copy"><div class="eyebrow">A LITTLE REASSURANCE</div><h2>Your order,<br><em>right where it should be.</em></h2><p>Already placed an order? Enter your order ID to look up its latest status.</p></div>
+      <form class="lookup-form" id="lookup-form">
+        <label for="lookup-id">ORDER ID</label>
+        <div class="lookup-input-row"><input id="lookup-id" placeholder="Paste your order ID" autocomplete="off" required><button class="button button-dark" type="submit">Find order <span>↗</span></button></div>
+        <div class="lookup-result" id="lookup-result" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="/"><span class="brand-mark">S</span><span>shop<span class="brand-light">sphere</span><small>THE EVERYDAY STORE</small></span></a><p>Good tech. Better days.</p><span>© 2026 SHOPSPHERE <i></i> BUILT ON MICROSERVICES</span></footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header"><div><div class="eyebrow">YOUR SELECTION</div><h2>Your bag <span id="drawer-count">(0)</span></h2></div><button class="icon-button" id="close-cart" aria-label="Close bag">×</button></div>
+    <div class="cart-items" id="cart-items"><div class="empty-bag"><span>○</span><h3>Your bag is taking a breather.</h3><p>Add something useful from the collection.</p></div></div>
+    <div class="drawer-footer"><div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div><p>Demo checkout · no payment is collected.</p><button class="button button-dark checkout-button" id="checkout-button" disabled>Place demo order <span>↗</span></button><div class="checkout-message" id="checkout-message" aria-live="polite"></div></div>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
