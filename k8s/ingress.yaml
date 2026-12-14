@@ -15,6 +15,20 @@ spec:
   rules:
     - http:
         paths:
+          - path: /docs
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog
+                port:
+                  number: 80
+          - path: /openapi.json
+            pathType: Prefix
+            backend:
+              service:
+                name: catalog
+                port:
+                  number: 80
           - path: /products
             pathType: Prefix
             backend:
