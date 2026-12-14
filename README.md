@@ -40,9 +40,18 @@ curl -X POST http://localhost:8002/orders \
   -d '{"customer_id":"demo-user","product_id":"SKU-1001","quantity":2}'
 ```
 
-## Deploy to EKS
+## Deploy to EKS (one-command classroom demo)
 
-Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The deployment commands are explicit and opt-in: EKS, EC2 worker capacity, load balancers, NAT gateways, public IPv4 addresses, storage and data transfer may incur charges. Review the AWS Pricing Calculator and account budget before creating resources.
+After ECR images are pushed and the AWS identity has EKS provisioning permissions, pull the latest repository and run:
+
+```bash
+chmod +x scripts/deploy-eks.sh scripts/cleanup-eks.sh
+./scripts/deploy-eks.sh
+```
+
+The script creates a small EKS managed node group, installs the AWS Load Balancer Controller and Metrics Server, deploys both services, and creates a public ALB Ingress. The Kubernetes API endpoint is restricted to the public IP detected at deployment time. NAT gateways are disabled; the initial node group uses the created public subnets. Delete the cluster after the demo with `./scripts/cleanup-eks.sh`.
+
+For details, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The deployment commands are explicit and opt-in: EKS, EC2 worker capacity, load balancers, NAT gateways, public IPv4 addresses, storage and data transfer may incur charges. Review the AWS Pricing Calculator and account budget before creating resources.
 
 ## Project contents
 
