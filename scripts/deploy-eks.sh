@@ -4,7 +4,7 @@ set -Eeuo pipefail
 CLUSTER_NAME="${CLUSTER_NAME:-shopsphere-demo}"
 AWS_REGION="${AWS_REGION:-ap-south-1}"
 AWS_PROFILE="${AWS_PROFILE:-shopsphere}"
-LBC_VERSION="3.5.0"
+LBC_VERSION="3.6.3"
 LBC_POLICY_NAME="AWSLoadBalancerControllerIAMPolicy"
 LBC_POLICY_ARN=""
 
@@ -25,7 +25,7 @@ ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 echo "Account: $ACCOUNT_ID"
 echo "Identity: $CALLER_ARN"
 case "$CALLER_ARN" in
-  */user/ShopSphereDeployer) ;;
+  *:user/ShopSphereDeployer) ;;
   *)
     echo "Stop: expected IAM user ShopSphereDeployer, got: $CALLER_ARN" >&2
     exit 1
