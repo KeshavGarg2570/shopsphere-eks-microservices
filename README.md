@@ -1,67 +1,82 @@
 # ShopSphere — Microservices on Amazon EKS
 
-An educational e-commerce demonstrator showing how independently deployable microservices can be packaged as Docker containers and orchestrated with Kubernetes on Amazon EKS.
+ShopSphere is a classroom e-commerce demonstrator with a responsive storefront and independently deployable Catalog and Orders APIs. Docker packages each service, Amazon ECR stores the images, and Amazon EKS runs the workloads on Kubernetes.
 
-## Architecture at a glance
+## Architecture
 
-- **Catalog API** — serves product information.
+- **Frontend** — Nginx-served responsive storefront, cart, order placement and order lookup.
+- **Catalog API** — returns the sample product catalogue.
 - **Orders API** — creates and retrieves demo orders.
-- **Amazon ECR** — stores the container images.
-- **Amazon EKS** — runs Kubernetes Deployments, Services and Pods.
-- **AWS Application Load Balancer + Ingress** — routes external requests to the right microservice (requires AWS Load Balancer Controller).
-- **HPA** — scales each microservice independently based on CPU utilization (requires metrics-server and sufficient node capacity).
-- **CloudWatch Container Insights** — optional monitoring/logging integration.
+- **Amazon ECR** — stores the three container images.
+- **Amazon EKS** — runs Kubernetes Deployments, Services, readiness/liveness probes and HPAs.
+- **AWS Load Balancer Controller + ALB Ingress** — routes / to the frontend, /products to Catalog and /orders to Orders.
+- **Metrics Server** — supplies CPU metrics for HPA.
 
-## Run locally (Windows)
+## Run locally
 
-Requirements: Docker Desktop installed and running, with Docker Compose available. Open PowerShell in the repository folder and run:
-
-```powershell
-.\\scripts\\run-local.ps1
-```
-
-The script builds and starts both APIs, checks health endpoints, lists products and creates a demo order. Stop the containers with:
-
-```powershell
-.\\scripts\\stop-local.ps1
-```
-
-The equivalent manual command is `docker compose up --build`.
-
-- Catalog health: `http://localhost:8001/health`
-- Catalog products: `http://localhost:8001/products`
-- Orders health: `http://localhost:8002/health`
-
-Create an order:
+Requirements: Docker Desktop with Docker Compose.
 
 ```bash
-curl -X POST http://localhost:8002/orders \
-  -H 'Content-Type: application/json' \
-  -d '{"customer_id":"demo-user","product_id":"SKU-1001","quantity":2}'
+docker compose up --build -d
 ```
 
-## Deploy to EKS (one-command classroom demo)
+Open the storefront at **http://localhost:8080**. Nginx proxies the API routes to the Catalog and Orders containers. Direct API docs are available at http://localhost:8001/docs and http://localhost:8002/docs.
 
-After ECR images are pushed and the AWS identity has EKS provisioning permissions, pull the latest repository and run:
+Stop local containers:
 
 ```bash
-chmod +x scripts/deploy-eks.sh scripts/cleanup-eks.sh
+docker compose down
+```
+
+## Demo features
+
+- Live products loaded from the Catalog API.
+- Category filters and price sorting.
+- Add-to-bag, quantity changes and subtotal calculation.
+- Demo checkout posts orders to the Orders API (no payment is collected).
+- Order lookup by order ID.
+- API health and Swagger documentation.
+
+## Deploy to Amazon EKS
+
+After AWS authentication and ECR/EKS permissions are configured:
+
+```bash
+export AWS_PROFILE=shopsphere
+export AWS_REGION=ap-south-1
+export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+bash scripts/build-and-push.sh
 ./scripts/deploy-eks.sh
 ```
 
-The script creates a small EKS managed node group, installs the AWS Load Balancer Controller and Metrics Server, deploys both services, and creates a public ALB Ingress. The Kubernetes API endpoint is restricted to the public IP detected at deployment time. NAT gateways are disabled; the initial node group uses the created public subnets. Delete the cluster after the demo with `./scripts/cleanup-eks.sh`.
+The classroom deployment script creates/reuses the EKS cluster, configures the AWS Load Balancer Controller and Metrics Server, deploys the three services and publishes an ALB Ingress. The Kubernetes API endpoint is restricted to the public IP detected by the script. Review AWS charges while resources are running.
 
-For details, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The deployment commands are explicit and opt-in: EKS, EC2 worker capacity, load balancers, NAT gateways, public IPv4 addresses, storage and data transfer may incur charges. Review the AWS Pricing Calculator and account budget before creating resources.
+After the demonstration, remove the cluster and load balancer:
 
-## Project contents
+```bash
+./scripts/cleanup-eks.sh
+```
 
-- `services/` — FastAPI microservices and Dockerfiles
-- `k8s/` — Namespace, Deployments, Services, HPA and Ingress manifests
-- `scripts/` — ECR build/push, EKS deploy and Windows local run helpers
-- `docs/` — Architecture, AWS runbook and presentation speaker notes
-- `tests/` — API tests run in GitHub Actions
-- `.github/` — Basic Python CI validation
+The cleanup script asks for explicit confirmation. ECR images can be retained for future demonstrations.
 
-## Limitations
+## Kubernetes checks
 
-This is a classroom demo, not a production commerce platform. The product catalog is sample data and order records are stored in process memory, so they reset when a container restarts. No real payment processing is implemented. Production systems need persistent storage, authentication/authorization, secret management, TLS, network policies, durable messaging, stronger observability, image scanning and a hardened CI/CD pipeline.
+```bash
+kubectl get nodes
+kubectl get deployments,pods,services,hpa,ingress -n shopsphere
+```
+
+## Project structure
+
+- `frontend/` — storefront HTML, CSS, JavaScript, Nginx config and Dockerfile
+- `services/catalog/` — Catalog FastAPI service
+- `services/orders/` — Orders FastAPI service
+- `k8s/` — Namespace, Deployments, Services, HPA and Ingress
+- `scripts/` — image publishing, EKS deploy and cleanup
+- `docs/` — architecture, deployment runbook and presentation notes
+- `tests/` — API tests
+- `.github/workflows/` — GitHub Actions validation
+
+## Demo limitations
+
+This is a classroom prototype, not a production commerce platform. Products are sample data; Orders are held in process memory and reset when an Orders Pod restarts. Checkout is a demo API call only: no payment is collected. Production use would require persistent order storage, authentication, TLS, secret management, network policies, image scanning, durable workflows and a hardened CI/CD pipeline.
