@@ -4,7 +4,7 @@ set -Eeuo pipefail
 CLUSTER_NAME="${CLUSTER_NAME:-shopsphere-demo}"
 AWS_REGION="${AWS_REGION:-ap-south-1}"
 AWS_PROFILE="${AWS_PROFILE:-shopsphere}"
-LBC_VERSION="3.6.3"
+LBC_VERSION="3.5.0"
 LBC_POLICY_NAME="AWSLoadBalancerControllerIAMPolicy"
 LBC_POLICY_ARN=""
 
