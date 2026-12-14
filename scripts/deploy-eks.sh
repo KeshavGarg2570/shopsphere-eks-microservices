@@ -33,7 +33,7 @@ case "$CALLER_ARN" in
 esac
 
 echo "==> Checking that both ECR images exist"
-for repository in shopsphere-catalog shopsphere-orders; do
+for repository in shopsphere-catalog shopsphere-orders shopsphere-frontend; do
   aws ecr describe-images \
     --region "$AWS_REGION" \
     --repository-name "$repository" \
