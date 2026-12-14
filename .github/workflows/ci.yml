@@ -12,6 +12,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Install service and test dependencies
         run: |
           python -m pip install --upgrade pip
@@ -20,5 +23,7 @@ jobs:
           pip install pytest httpx
       - name: Compile Python
         run: python -m compileall -q services tests
+      - name: Validate frontend JavaScript
+        run: node --check frontend/app.js
       - name: Run API tests
         run: pytest -q
