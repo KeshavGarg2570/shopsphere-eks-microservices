@@ -73,7 +73,8 @@ kubectl get deployments,pods,services,hpa,ingress -n shopsphere
 - `services/orders/` — Orders FastAPI service
 - `k8s/` — Namespace, Deployments, Services, HPA and Ingress
 - `scripts/` — image publishing, EKS deploy and cleanup
-- `docs/` — architecture, deployment runbook and presentation notes
+- `docs/` — architecture, deployment runbook, presentation and viva notes
+- `docs/CI_CD_SECURITY_COST_VIVA.md` — detailed CI/CD, security and cost-optimization implementation status, future plan and viva answers
 - `tests/` — API tests
 - `.github/workflows/` — GitHub Actions validation
 
