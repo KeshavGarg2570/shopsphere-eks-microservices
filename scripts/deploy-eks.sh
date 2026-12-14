@@ -180,7 +180,7 @@ echo "======================================================"
 echo "ShopSphere deployment finished"
 echo "Catalog API: http://$ALB_DNS/products"
 echo "Catalog Swagger: http://$ALB_DNS/docs"
-echo "Orders Swagger: http://$ALB_DNS/docs (use /orders route)"
+echo "Orders API route: http://$ALB_DNS/orders (POST a JSON order)"
 echo "Ingress hostname: $ALB_DNS"
 echo "======================================================"
 echo
