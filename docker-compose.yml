@@ -15,3 +15,14 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on:
+      - catalog
+      - orders
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
